@@ -35,15 +35,17 @@ src/main/java/ru/urfu/student/bmi
 Требуются JDK 21 и Maven.
 
 ```shell
-mvn compile exec:java -Dexec.mainClass=ru.urfu.student.bmi.app.Main
+mvn compile exec:java "-Dexec.mainClass=ru.urfu.student.bmi.app.Main"
 ```
+
+В PowerShell параметры Maven с точками нужно заключать в кавычки, как показано выше.
 
 Либо откройте `pom.xml` в IDE и запустите `ru.urfu.student.bmi.app.Main`.
 
 По умолчанию история хранится в `measurements.csv` в рабочем каталоге. Другой путь можно передать первым аргументом:
 
 ```shell
-mvn compile exec:java -Dexec.mainClass=ru.urfu.student.bmi.app.Main -Dexec.args="data/my-measurements.csv"
+mvn compile exec:java "-Dexec.mainClass=ru.urfu.student.bmi.app.Main" "-Dexec.args=data/my-measurements.csv"
 ```
 
 ## Пример
