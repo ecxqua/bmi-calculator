@@ -8,10 +8,11 @@ public enum HeightUnit {
     HeightUnit(String symbol) { this.symbol = symbol; }
     public String symbol() { return symbol; }
 
-    public Measurement measurement(double mass, double height) {
-        return switch (this) {
-            case METRES -> new MetreMeasurement(mass, height);
-            case CENTIMETRES -> new CentimetreMeasurement(mass, height);
+    public BmiMeasurement measurement(double mass, double height) {
+        double metres = switch (this) {
+            case METRES -> height;
+            case CENTIMETRES -> height / 100.0;
         };
+        return new BmiMeasurement(mass, metres);
     }
 }

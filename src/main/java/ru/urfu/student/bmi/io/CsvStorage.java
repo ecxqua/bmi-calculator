@@ -1,8 +1,12 @@
 package ru.urfu.student.bmi.io;
 
 import java.io.IOException;
-import java.nio.file.*;
-import org.apache.commons.csv.*;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVPrinter;
 import ru.urfu.student.bmi.exception.InvalidMeasurementException;
 import ru.urfu.student.bmi.service.History;
 import ru.urfu.student.bmi.model.Entry;
@@ -18,7 +22,7 @@ public class CsvStorage {
         if (Files.notExists(file)) return history;
         try (var reader = Files.newBufferedReader(file);
              var parser = CSVFormat.DEFAULT.parse(reader)) {
-            for (var row : parser.getRecords()) {
+            for (var row : parser) {
                 try {
                     if (row.size() != 3) throw new IllegalArgumentException();
                     history.add(new Entry(HeightUnit.valueOf(row.get(0)),
@@ -27,6 +31,8 @@ public class CsvStorage {
                     throw new IOException("Некорректная запись CSV №" + row.getRecordNumber(), ex);
                 }
             }
+        } catch (UncheckedIOException ex) {
+            throw new IOException("Ошибка чтения CSV: " + ex.getCause().getMessage(), ex.getCause());
         }
         return history;
     }

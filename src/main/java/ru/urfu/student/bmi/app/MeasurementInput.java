@@ -6,7 +6,7 @@ import ru.urfu.student.bmi.exception.InvalidMeasurementException;
 final class MeasurementInput {
     private MeasurementInput() {}
 
-    private static Double readPositiveDouble(Scanner scanner, String prompt, String errorNonPositive) {
+    static Double readPositiveDouble(Scanner scanner, String prompt, String errorNonPositive) {
         System.out.print(prompt);
         while (true) {
             if (!scanner.hasNextLine()) return null;

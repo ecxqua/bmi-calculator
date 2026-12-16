@@ -11,10 +11,11 @@
 ## Возможности
 
 - расчёт ИМТ для роста в метрах и сантиметрах;
+- пункт 6: полная площадь поверхности прямоугольного параллелепипеда по формуле S = 2(ab + ac + bc); для сторон 2, 3 и 4 м результат равен 52 м²;
 - проверка ввода: нечисловые, нулевые и отрицательные значения;
 - меню: расчёт, сведения о программе и разработчике, история, выход;
 - сортировка истории по возрастанию ИМТ;
-- сохранение после каждого расчёта и загрузка при запуске (Apache Commons CSV);
+- сохранение после каждого расчёта ИМТ и загрузка при запуске (Apache Commons CSV);
 - собственные проверяемое и непроверяемое исключения с понятными сообщениями.
 
 ## Структура
@@ -28,7 +29,7 @@ src/main/java/ru/urfu/student/bmi
 └── exception    # EmptyHistoryException, InvalidMeasurementException
 ```
 
-В проекте 12 классов в 5 пакетах. Использованы перечисление (`HeightUnit`), запись (`Entry`), `List` и Collection API, наследование и полиморфизм (`Measurement` → `MetreMeasurement`, `CentimetreMeasurement`), исключения и библиотека для работы с вводом-выводом.
+В проекте 10 классов, одно перечисление и одна запись в 5 пакетах. Использованы перечисление (`HeightUnit`), запись (`Entry`), `List` и Collection API, наследование и полиморфизм (`Measurement` → `BmiMeasurement`, `RectangularPrismSurfaceMeasurement`), исключения и библиотека для работы с вводом-выводом.
 
 ## Запуск
 
@@ -45,7 +46,7 @@ mvn compile exec:java "-Dexec.mainClass=ru.urfu.student.bmi.app.Main"
 По умолчанию история хранится в `measurements.csv` в рабочем каталоге. Другой путь можно передать первым аргументом:
 
 ```shell
-mvn compile exec:java "-Dexec.mainClass=ru.urfu.student.bmi.app.Main" "-Dexec.args=data/my-measurements.csv"
+mvn compile exec:java "-Dexec.mainClass=ru.urfu.student.bmi.app.Main" "-Dexec.args=my-measurements.csv"
 ```
 
 ## Пример
